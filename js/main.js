@@ -1,9 +1,10 @@
-import { auth } from "./firebase.js";
 
 import {
   createUserWithEmailAndPassword,
   updateProfile,
-  signInWithEmailAndPassword
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 // CUSTOMER REGISTRATION
@@ -65,4 +66,42 @@ if (loginForm) {
       alert(error.message);
     }
   });
+}
+// CUSTOMER DASHBOARD
+if (window.location.pathname.endsWith("dashboard.html")) {
+
+  onAuthStateChanged(auth, (user) => {
+
+    if (!user) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    const customerName =
+      document.getElementById("customerName");
+
+    const customerEmail =
+      document.getElementById("customerEmail");
+
+    if (customerName) {
+      customerName.textContent =
+        "Welcome, " + (user.displayName || "Customer") + "!";
+    }
+
+    if (customerEmail) {
+      customerEmail.textContent = user.email;
+    }
+
+  });
+
+  const logoutBtn =
+    document.getElementById("logoutBtn");
+
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+      window.location.href = "login.html";
+    });
+  }
+
 }
