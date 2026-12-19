@@ -41,3 +41,30 @@ img {
   max-width: 100%;
   display: block;
 }
+/* TABLET AND MOBILE */
+
+@media (max-width: 900px) {
+
+  .header {
+    padding: 18px 4%;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .navbar {
+    gap: 15px;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+  }
+
+  .about-image img {
+    height: 320px;
+  }
+
+  .hero {
+    padding: 70px 7%;
+  }
+
+}
